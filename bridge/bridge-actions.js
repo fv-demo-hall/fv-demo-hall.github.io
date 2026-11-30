@@ -22,6 +22,7 @@ class BridgeActions {
   static registerActions(actions) {
     actions.register(BridgeActions.readStateAction());
     actions.register(BridgeActions.checkPriceAction());
+    actions.register(BridgeActions.resaleTermsAction());
   }
 
   /**
@@ -44,6 +45,22 @@ class BridgeActions {
    */
   static readState() {
     return HallData.state();
+  }
+
+  /**
+   * :return: The read every Face Value organizer shares under one name: its events,
+   *   prices and caps, so a marketplace can see which events are this organizer's.
+   */
+  static resaleTermsAction() {
+    return {
+      name: "get_resale_terms",
+      description: "Read this organizer's published resale terms as a table: events (ids, titles, dates), seat tiers with face value, fees, price paid and resale cap per ticket, and each event's resale rule. Changes nothing.",
+      effect: "read",
+      availability: "bridge",
+      callerOrigins: BridgeActions.EVERY_SITE,
+      inputSchema: { type: "object", properties: {}, additionalProperties: false },
+      execute: BridgeActions.readState,
+    };
   }
 
   /**

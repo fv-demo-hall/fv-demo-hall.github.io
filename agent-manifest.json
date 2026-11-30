@@ -72,7 +72,8 @@
     "bridge": "./bridge/action-bridge.html",
     "agentTools": [
       "get_hall_state",
-      "check_resale_price"
+      "check_resale_price",
+      "get_resale_terms"
     ]
   }
 }
