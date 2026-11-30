@@ -31,7 +31,7 @@ class BridgeActions {
   static readStateAction() {
     return {
       name: "get_hall_state",
-      description: "Read Fernquay Music Hall's events (ids, titles, dates, times, per-buyer limits), each event's resale rule, and each seat tier's face value, fees, what the buyer paid and the resale cap per ticket, all from the hall's published terms file. Changes nothing. Call it before answering about any of these.",
+      description: "Read Fernquay Music Hall's events (ids, titles, dates, times, per-buyer limits), each event's resale rule, and each seat tier's face value, fees, the price with fees and the resale cap per ticket, all from the hall's published terms file. Changes nothing. Call it before answering about any of these.",
       effect: "read",
       availability: "bridge",
       callerOrigins: BridgeActions.EVERY_SITE,
