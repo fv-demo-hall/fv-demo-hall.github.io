@@ -43,7 +43,7 @@ export class HallData {
       currency: terms.currency,
       terms_updated: terms.updated,
       terms_file: HallData.TERMS_URL,
-      note: "Made-up venue and events for a demo. Prices are face values set by the hall.",
+      note: "Made-up venue and events for a demo. Prices are face values set by the hall. This demo hall sells no tickets: it has no box office, no sales page and no seat availability.",
       events: PriceTable.events(terms),
     };
   }
