@@ -13,18 +13,22 @@ export class HallData {
   /** The terms once loaded, so a page reads the file once. */
   static cached = null;
 
+  /** When the cached terms were read; they are read again after a minute. */
+  static cachedAt = 0;
+
   /**
    * :return: A promise of the parsed terms document.
    * :raises Error: When the file cannot be read or is not valid.
    */
   static async terms() {
-    if (!HallData.cached) {
+    if (!HallData.cached || Date.now() - HallData.cachedAt > 60000) {
       const response = await fetch(HallData.TERMS_URL, { cache: "no-store" });
       if (!response.ok) throw new Error(`Could not read the terms file (HTTP ${response.status}).`);
       const doc = await response.json();
       const problems = Terms.problems(doc);
       if (problems.length) throw new Error("The terms file is not valid: " + problems.join("; "));
       HallData.cached = doc;
+      HallData.cachedAt = Date.now();
     }
     return HallData.cached;
   }

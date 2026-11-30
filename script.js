@@ -136,7 +136,8 @@ class HallPage {
     const lines = [labels[result.verdict], ...result.reasons, ...result.flags];
     if (result.readings) {
       for (const r of result.readings) {
-        lines.push(`${r.basis === "total" ? "If the price is for all tickets" : "Per ticket"}: ${r.per_ticket} ${result.currency}, ${r.ratio_to_face_value}x face value, ${r.over_cap_total} ${result.currency} over the cap in total`);
+        const over = r.over_cap_total > 0 ? `${r.over_cap_total.toFixed(2)} ${result.currency} over the cap in total` : "within the cap";
+        lines.push(`${r.basis === "total" ? "If the price is for all tickets" : "Per ticket"}: ${r.per_ticket.toFixed(2)} ${result.currency}, ${r.ratio_to_price_paid}x what the buyer paid (${r.ratio_to_face_value}x face value), ${over}`);
       }
     }
     out.replaceChildren(...lines.map((line, i) => {
