@@ -1,0 +1,78 @@
+{
+  "brand": "Fernquay Music Hall Assistant",
+  "networks": [
+    {
+      "name": "fernquay_music_hall",
+      "front_man": "fernquay_hall_assistant",
+      "hocon": "./fernquay_music_hall.network.json",
+      "description": "Ask about the hall's events, face values, fees and resale caps, and check a resale price against the hall's own terms.",
+      "tags": [
+        "agentified-website",
+        "ticket-resale",
+        "face-value"
+      ],
+      "sample_queries": [
+        "What can I resell a Stalls A ticket for at the Friday orchestra night?",
+        "Someone is selling 2 Balcony tickets for the Winter Orchestra for 120 dollars. Is that within your cap?",
+        "Can I resell my Harbour Lights Gala ticket?",
+        "Can you refund my ticket or sell me one?"
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://api.otari.ai/api/v1",
+    "mock": false,
+    "byok_router": "https://api.otari.ai/api/v1"
+  },
+  "allowed_peers": [],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "Local agents and page-local actions only. Other sites may call this network; its bridge shares two public reads with every site."
+  },
+  "agent_mcp": {
+    "protocol": "nsdeploy-agent-mcp/v1",
+    "network": "fernquay_music_hall",
+    "front_man": "fernquay_hall_assistant",
+    "available": false,
+    "reason": "This is a static bundle; a public MCP facade requires an application host."
+  },
+  "theme": {
+    "primary": "#1f4e5f"
+  },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [
+      {
+        "network": "fernquay_music_hall",
+        "front_man": "fernquay_hall_assistant",
+        "aliases": [
+          "fernquay_music_hall",
+          "fernquay_hall_assistant"
+        ],
+        "url": "fernquay_music_hall"
+      }
+    ],
+    "imports": [],
+    "link_updates": {
+      "mode": "browser-local"
+    }
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": false,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "public_mcp_facade": false
+  },
+  "actions": {
+    "version": 1,
+    "module": "./site-actions.js",
+    "bridge": "./bridge/action-bridge.html",
+    "agentTools": [
+      "get_hall_state",
+      "check_resale_price"
+    ]
+  }
+}

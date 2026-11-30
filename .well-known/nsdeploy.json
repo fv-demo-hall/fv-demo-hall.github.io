@@ -1,0 +1,18 @@
+{
+  "protocol": "nsdeploy-link/v1",
+  "exports": [
+    {
+      "network": "fernquay_music_hall",
+      "front_man": "fernquay_hall_assistant",
+      "aliases": [
+        "fernquay_music_hall",
+        "fernquay_hall_assistant"
+      ],
+      "url": "fernquay_music_hall"
+    }
+  ],
+  "imports": [],
+  "link_updates": {
+    "mode": "browser-local"
+  }
+}
