@@ -6,6 +6,6 @@ Part of **Face Value**, an entry to the Open Agentic Web Challenge. Start at the
 
 - Site: https://fv-demo-hall.github.io/
 - Agent network: https://fv-demo-hall.github.io/fernquay_music_hall
-- Shared reads (bridge, every site): `get_hall_state`, `check_resale_price`
+- Shared reads (bridge, every site): `get_hall_state`, `get_resale_terms`, `check_resale_price`
 
 Everything here is made up: no real venue, event, price or ticket. The `runtime/` folder is Cognizant AI Lab's browser runtime from https://github.com/cognizant-ai-labs/agentic-web, unchanged, under the Apache License 2.0 (LICENSE). The rest is under the same license.

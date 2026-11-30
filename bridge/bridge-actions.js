@@ -5,7 +5,7 @@ import { HallData } from "../js/hall-data.js";
 import { ListingSchema } from "../js/listing-schema.js";
 
 /**
- * Shares the hall's two reads with every site. Both return only what the hall's public
+ * Shares the hall's three reads with every site. Both return only what the hall's public
  * page and terms file already show, and neither depends on a visitor: face values, caps,
  * and the hall's own price check on a listing the caller describes.
  */
